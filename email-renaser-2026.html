@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Correo Confirmación · Renaser 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: #0a0a0a;
+      padding: 2rem 1rem;
+      font-family: 'Barlow', sans-serif;
+    }
+
+    .email-wrapper {
+      max-width: 620px;
+      margin: 0 auto;
+      background: #111111;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #222;
+    }
+
+    /* ENCABEZADO */
+    .header {
+      background: radial-gradient(ellipse at top, #2a0a0a 0%, #0a0a0a 70%);
+      padding: 3rem 2.5rem 2.5rem;
+      text-align: center;
+      border-bottom: 1px solid #1e1e1e;
+    }
+
+    .logo-zone {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .logo-divider { width: 1px; height: 40px; background: rgba(255,255,255,0.15); }
+
+    .event-tag {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: #e8834a;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .event-tag::before,
+    .event-tag::after {
+      content: '';
+      display: block;
+      width: 30px;
+      height: 1px;
+      background: #e8834a;
+      opacity: 0.5;
+    }
+
+    .event-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 80px;
+      font-weight: 900;
+      color: #f5f0e8;
+      letter-spacing: -2px;
+      line-height: 0.9;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+
+    .event-year {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 72px;
+      font-weight: 900;
+      background: linear-gradient(90deg, #f0a830 0%, #e8834a 40%, #c0392b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 1.5rem;
+    }
+
+    .header-divider {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #e8834a, transparent);
+      margin: 0 auto 1.5rem;
+    }
+
+    .header-tagline {
+      font-family: 'Barlow', sans-serif;
+      font-size: 14px;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.5px;
+      line-height: 1.6;
+    }
+
+    .header-tagline strong {
+      display: block;
+      color: #e8834a;
+      letter-spacing: 2px;
+      font-size: 12px;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* CUERPO */
+    .body { padding: 2.5rem; background: #111111; }
+
+    .check-circle {
+      width: 60px;
+      height: 60px;
+      border: 2px solid #e8834a;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      font-size: 26px;
+      color: #e8834a;
+    }
+
+    .headline {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 36px;
+      font-weight: 800;
+      color: #f5f0e8;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.75rem;
+      line-height: 1.1;
+    }
+
+    .subline {
+      font-size: 14px;
+      color: rgba(255,255,255,0.45);
+      text-align: center;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+
+    .divider {
+      height: 1px;
+      background: #1e1e1e;
+      margin: 2rem 0;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 2rem;
+    }
+
+    .info-box {
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 8px;
+      padding: 1rem;
+    }
+
+    .info-box-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: #e8834a;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .info-box-value {
+      font-size: 13px;
+      color: #f5f0e8;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .body-text {
+      font-size: 14px;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.85;
+      margin-bottom: 1.5rem;
+    }
+
+    .body-text strong { color: #f5f0e8; }
+
+    .includes-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      color: rgba(255,255,255,0.25);
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .includes-list { list-style: none; margin-bottom: 2rem; }
+
+    .includes-list li {
+      font-size: 13px;
+      color: rgba(255,255,255,0.6);
+      padding: 9px 0;
+      border-bottom: 1px solid #1e1e1e;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .includes-list li:last-child { border-bottom: none; }
+    .includes-list .icon { font-size: 15px; min-width: 20px; text-align: center; }
+
+    /* FORMULARIO */
+    .form-section {
+      background: #161616;
+      border: 1px solid #2a2a2a;
+      border-top: 2px solid #e8834a;
+      border-radius: 10px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    .form-icon {
+      width: 48px;
+      height: 48px;
+      border: 1px solid #e8834a;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      font-size: 20px;
+    }
+
+    .form-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: #f5f0e8;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-desc {
+      font-size: 13px;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-btn {
+      display: inline-block;
+      background: linear-gradient(90deg, #f0a830, #e8834a);
+      color: #0a0a0a;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 0.85rem 2.5rem;
+      border-radius: 6px;
+      text-decoration: none;
+      margin-bottom: 1.25rem;
+    }
+
+    .form-link-label {
+      font-size: 10px;
+      color: rgba(255,255,255,0.25);
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .form-link-box {
+      background: #0a0a0a;
+      border: 1px solid #2a2a2a;
+      border-radius: 6px;
+      padding: 0.6rem 1rem;
+      font-family: 'Courier New', monospace;
+      font-size: 11px;
+      color: #e8834a;
+      word-break: break-all;
+    }
+
+    .form-note {
+      font-size: 11px;
+      color: rgba(255,255,255,0.25);
+      margin-top: 0.75rem;
+      line-height: 1.6;
+    }
+
+    .form-note strong { color: rgba(255,255,255,0.5); }
+
+    /* CITA */
+    .quote-block {
+      border-left: 2px solid #e8834a;
+      padding: 1rem 1.25rem;
+      background: #161616;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 2rem;
+    }
+
+    .quote-text {
+      font-style: italic;
+      font-size: 14px;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.8;
+      margin-bottom: 0.4rem;
+    }
+
+    .quote-author {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 10px;
+      color: #e8834a;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    /* FIRMA */
+    .signoff {
+      font-size: 14px;
+      color: rgba(255,255,255,0.4);
+      line-height: 1.8;
+      margin-bottom: 1.25rem;
+    }
+
+    .sig-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: #f5f0e8;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 2px;
+    }
+
+    .sig-sub {
+      font-size: 11px;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 0.5px;
+      margin-bottom: 2px;
+    }
+
+    /* PIE */
+    .footer {
+      background: #0a0a0a;
+      border-top: 1px solid #1e1e1e;
+      padding: 1.75rem 2rem;
+      text-align: center;
+    }
+
+    .footer-logo-zone { display: flex; justify-content: center; margin-bottom: 1.25rem; gap: 1.5rem; align-items: center; }
+
+    .footer-links { display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 0.75rem; }
+
+    .footer-link {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      color: rgba(255,255,255,0.3);
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .footer-link:hover { color: #e8834a; }
+
+    .footer-text {
+      font-size: 10px;
+      color: rgba(255,255,255,0.2);
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="email-wrapper">
+
+    <div class="header">
+      <div class="logo-zone">
+        <img src="renser-blanco-completo.png" style="height: 60px;" alt="Renaser" />
+        <div class="logo-divider"></div>
+        <img src="Logo-sos.png" style="height: 60px;" alt="Logo Somos Suyos" />
+      </div>
+      <div class="event-tag">Somos Suyos · Congreso Internacional</div>
+      <div class="event-name">Renaser</div>
+      <div class="event-year">2026</div>
+      <div class="header-divider"></div>
+      <div class="header-tagline">
+        Tu sexualidad no es lo que haces.
+        <strong>Es quien eres.</strong>
+      </div>
+    </div>
+
+    <div class="body">
+
+      <div class="check-circle">✓</div>
+      <div class="headline">¡Tu pago fue recibido!</div>
+      <p class="subline">
+        Gracias por inscribirte a Renaser 2026.<br>
+        Tu lugar está reservado. Nos vemos en julio en Bogotá.
+      </p>
+
+      <div class="info-grid">
+        <div class="info-box">
+          <div class="info-box-label">Fechas</div>
+          <div class="info-box-value">18 y 19 de julio de 2026</div>
+        </div>
+        <div class="info-box">
+          <div class="info-box-label">Horario</div>
+          <div class="info-box-value">7:00 a.m. – 7:00 p.m.</div>
+        </div>
+        <div class="info-box" style="grid-column: 1 / -1;">
+          <div class="info-box-label">Lugar</div>
+          <div class="info-box-value">
+            Teatro William Shakespeare · Colegio Anglo Colombiano<br>
+            <span style="font-weight: 400; color: rgba(255,255,255,0.35); font-size: 12px;">Av. 19 #152A-48, Bogotá</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="includes-title">Tu inscripción incluye</div>
+      <ul class="includes-list">
+        <li><span class="icon">🎤</span> Dos días completos de conferencias</li>
+        <li><span class="icon">🎁</span> Kit de bienvenida exclusivo</li>
+        <li><span class="icon">🍽️</span> Almuerzo los dos días</li>
+        <li><span class="icon">👥</span> Acceso a la comunidad Renaser</li>
+        <li><span class="icon">🚗</span> Parqueadero disponible · $5.000 COP / día</li>
+      </ul>
+
+      <div class="divider"></div>
+
+      <div class="form-section">
+        <div class="form-icon">📋</div>
+        <div class="form-title">Un paso más: completa tus datos</div>
+        <p class="form-desc">
+          Para preparar tu kit de bienvenida y coordinar tu experiencia en el congreso,
+          necesitamos que diligencies el siguiente formulario. Solo toma 2 minutos.
+        </p>
+        <a href="https://enlace-aqui.com/formulario" class="form-btn">Llenar formulario →</a>
+        <br>
+        <div class="form-link-label">O copia este enlace en tu navegador</div>
+        <div class="form-link-box">https://enlace-aqui.com/formulario</div>
+        <div class="form-note">
+          ⏱ Por favor diligencia el formulario antes del <strong>30 de junio de 2026</strong>.
+        </div>
+      </div>
+
+      <p class="body-text">
+        Para ingresar al evento recuerda presentar tu documento de identidad en la entrada.
+        Ante cualquier duda escríbenos a <strong>contacto@somossuyos.com</strong>.
+      </p>
+
+      <div class="quote-block">
+        <p class="quote-text">
+          "El cuerpo, y sólo él, es capaz de hacer visible lo invisible: lo espiritual y lo divino."
+        </p>
+        <div class="quote-author">San Juan Pablo II · Teología del Cuerpo</div>
+      </div>
+
+      <p class="signoff">¡Estamos emocionados de compartir este espacio contigo!</p>
+      <div class="sig-name">Equipo Somos Suyos</div>
+      <div class="sig-sub">Organizadores de Renaser 2026</div>
+      <div class="sig-sub">somossuyos.com · @somos.sos</div>
+
+    </div>
+
+    <div class="footer">
+      <div class="footer-logo-zone">
+        <img src="renser-blanco-completo.png" style="height: 30px; opacity: 0.4;" alt="Renaser" />
+        <div class="logo-divider"></div>
+        <img src="Logo-sos.png" style="height: 30px; opacity: 0.4;" alt="Somos Suyos" />
+      </div>
+      <div class="footer-links">
+        <a href="https://www.instagram.com/somos.sos/" class="footer-link">Instagram</a>
+        <a href="https://www.youtube.com/@SomosSuyos" class="footer-link">YouTube</a>
+        <a href="https://somossuyos.com" class="footer-link">somossuyos.com</a>
+      </div>
+      <div class="footer-text">
+        © 2026 Somos Suyos S.A.S. · Bogotá, Colombia<br>
+        Tus datos son tratados conforme a la Ley 1581 de 2012 · contacto@somossuyos.com
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
